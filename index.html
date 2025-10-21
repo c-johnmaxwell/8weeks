@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EqualVoice - Gender Equality Platform | SDG 5</title>
+  <meta name="description" content="EqualVoice - A platform promoting gender equality through anonymous reporting, company analytics, women entrepreneurship, and gender-neutral job opportunities.">
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+  <!-- Header with improved navigation -->
+  <header class="main-header">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <h1 class="nav-logo">EqualVoice</h1>
+        <span class="nav-tagline">SDG 5 Platform</span>
+      </div>
+      
+      <div class="nav-menu">
+        <a href="#dashboard" class="nav-link">
+          <span class="nav-icon">📊</span>
+          Dashboard
+        </a>
+        <a href="#reporting" class="nav-link">
+          <span class="nav-icon">🛡️</span>
+          Report Incident
+        </a>
+        <a href="#analytics" class="nav-link">
+          <span class="nav-icon">📈</span>
+          Company Analytics
+        </a>
+        <a href="#entrepreneurs" class="nav-link">
+          <span class="nav-icon">💼</span>
+          Women Entrepreneurs
+        </a>
+        <a href="#jobs" class="nav-link">
+          <span class="nav-icon">🔍</span>
+          Job Opportunities
+        </a>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Amplifying Gender Equality</h1>
+      <p class="hero-description">
+        EqualVoice is a comprehensive platform supporting SDG 5 through anonymous reporting, 
+        corporate transparency, women entrepreneurship, and inclusive job opportunities.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-number" id="heroReports">0</span>
+          <span class="stat-label">Reports Filed</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-number" id="heroEntrepreneurs">0</span>
+          <span class="stat-label">Women Entrepreneurs</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-number" id="heroJobs">0</span>
+          <span class="stat-label">Job Opportunities</span>
+        </div>
+      </div>
+    </div>
+  </section>
+    
+  <main class="container">
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section">
+      <h2>Platform Overview</h2>
+      <div class="section-intro">
+        <p>Real-time insights into gender equality metrics across our platform</p>
+      </div>
+      
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-icon">🛡️</div>
+          <h3>Violence Reports</h3>
+          <p id="totalReports">0</p>
+          <small>Anonymous reports filed</small>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💼</div>
+          <h3>Women Entrepreneurs</h3>
+          <p id="totalEntrepreneurs">0</p>
+          <small>Businesses seeking funding</small>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔍</div>
+          <h3>Job Opportunities</h3>
+          <p id="totalJobs">0</p>
+          <small>Gender-neutral positions</small>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <h3>Avg Pay Gap</h3>
+          <p id="avgPayGap">0%</p>
+          <small>Across reporting companies</small>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <h3>Quick Actions</h3>
+        <div class="action-buttons">
+          <a href="#reporting" class="action-btn">
+            <span class="action-icon">📝</span>
+            File a Report
+          </a>
+          <a href="#jobs" class="action-btn">
+            <span class="action-icon">💼</span>
+            Find Jobs
+          </a>
+          <a href="#entrepreneurs" class="action-btn">
+            <span class="action-icon">🚀</span>
+            Support Entrepreneurs
+          </a>
+          <a href="#analytics" class="action-btn">
+            <span class="action-icon">📊</span>
+            View Analytics
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Violence Reporting Section -->
+    <section id="reporting" class="section">
+      <div class="section-header">
+        <h2>Anonymous Gender-Based Violence Reporting</h2>
+        <p class="section-subtitle">Your voice matters. Report incidents safely and anonymously.</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h4>100% Anonymous</h4>
+          <p>No personal information required. Your identity is protected.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h4>Quick Process</h4>
+          <p>Submit reports in minutes. No registration needed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h4>Safe & Secure</h4>
+          <p>Encrypted data storage with strict privacy controls.</p>
+        </div>
+      </div>
+
+      <div class="form-container">
+        <form id="violenceReportForm">
+          <div class="form-group">
+            <label for="incidentType">Incident Type *</label>
+            <select id="incidentType" name="incidentType" required>
+              <option value="">Select incident type</option>
+              <option value="Workplace Harassment">Workplace Harassment</option>
+              <option value="Online Harassment">Online Harassment</option>
+              <option value="Domestic Violence">Domestic Violence</option>
+              <option value="Discrimination">Discrimination</option>
+              <option value="Sexual Assault">Sexual Assault</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="location">Location *</label>
+            <input type="text" id="location" name="location" placeholder="Where did this occur?" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="description">Description *</label>
+            <textarea id="description" name="description" rows="4" 
+                      placeholder="Please provide details about the incident (minimum 10 characters)..." 
+                      required></textarea>
+            <div class="char-count">
+              <span id="descCharCount">0</span> characters
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="dateOccurred">Date Occurred</label>
+            <input type="date" id="dateOccurred" name="dateOccurred">
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-icon">🛡️</span>
+              Submit Report Anonymously
+            </button>
+            <button type="reset" class="btn btn-secondary">
+              Clear Form
+            </button>
+          </div>
+          
+          <div class="form-note">
+            <p>💡 <strong>Note:</strong> All reports are completely anonymous. No personal information is stored or required.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Company Analytics Section -->
+    <section id="analytics" class="section">
+      <div class="section-header">
+        <h2>Company Gender Equality Analytics</h2>
+        <p class="section-subtitle">Track and improve gender balance in your organization</p>
+      </div>
+      
+      <div class="analytics-container">
+        <div class="form-container">
+          <h3>Add Company Data</h3>
+          <form id="analyticsForm">
+            <div class="form-group">
+              <label for="companyName">Company Name *</label>
+              <input type="text" id="companyName" name="companyName" placeholder="Enter company name" required>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="year">Year *</label>
+                <input type="number" id="year" name="year" value="2024" min="2000" max="2030" required>
+              </div>
+              <div class="form-group">
+                <label for="totalEmployees">Total Employees *</label>
+                <input type="number" id="totalEmployees" name="totalEmployees" placeholder="0" min="1" required>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="femaleEmployees">Female Employees *</label>
+                <input type="number" id="femaleEmployees" name="femaleEmployees" placeholder="0" min="0" required>
+              </div>
+              <div class="form-group">
+                <label for="maleEmployees">Male Employees *</label>
+                <input type="number" id="maleEmployees" name="maleEmployees" placeholder="0" min="0" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="femaleLeadership">Female Leadership Percentage *</label>
+              <div class="input-with-suffix">
+                <input type="number" id="femaleLeadership" name="femaleLeadership" 
+                       placeholder="0.0" step="0.1" min="0" max="100" required>
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="payGap">Gender Pay Gap Percentage *</label>
+              <div class="input-with-suffix">
+                <input type="number" id="payGap" name="payGap" 
+                       placeholder="0.0" step="0.1" min="0" max="100" required>
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-icon">📊</span>
+              Submit Analytics
+            </button>
+          </form>
+        </div>
+        
+        <div class="data-display">
+          <div class="data-header">
+            <h3>Company Diversity Metrics</h3>
+            <button class="refresh-btn" id="refreshAnalytics" title="Refresh data">
+              🔄
+            </button>
+          </div>
+          <div id="analyticsData" class="data-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Women Entrepreneurs Section -->
+    <section id="entrepreneurs" class="section">
+      <div class="section-header">
+        <h2>Women Entrepreneurs Network</h2>
+        <p class="section-subtitle">Connecting innovative women with opportunities and funding</p>
+      </div>
+      
+      <div class="entrepreneurs-container">
+        <div class="form-container">
+          <h3>Add Your Business</h3>
+          <form id="entrepreneurForm">
+            <div class="form-group">
+              <label for="entrepreneurName">Your Name *</label>
+              <input type="text" id="entrepreneurName" name="entrepreneurName" placeholder="Enter your full name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="businessName">Business Name *</label>
+              <input type="text" id="businessName" name="businessName" placeholder="Enter business name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="businessType">Business Type *</label>
+              <input type="text" id="businessType" name="businessType" placeholder="e.g., Technology, Fashion, Food" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="businessDescription">Business Description *</label>
+              <textarea id="businessDescription" name="businessDescription" rows="3" 
+                        placeholder="Describe your business, mission, and impact..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="fundingNeeded">Funding Needed ($) *</label>
+              <input type="number" id="fundingNeeded" name="fundingNeeded" 
+                     placeholder="0" min="0" step="1000" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="contactEmail">Contact Email *</label>
+              <input type="email" id="contactEmail" name="contactEmail" 
+                     placeholder="your@email.com" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-icon">🚀</span>
+              Add Business
+            </button>
+          </form>
+        </div>
+        
+        <div class="data-display">
+          <div class="data-header">
+            <h3>Featured Entrepreneurs</h3>
+            <div class="view-options">
+              <button class="view-option active" data-view="grid">⏹️</button>
+              <button class="view-option" data-view="list">⏸️</button>
+            </div>
+          </div>
+          <div id="entrepreneursData" class="cards-container grid-view"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Job Opportunities Section -->
+    <section id="jobs" class="section">
+      <div class="section-header">
+        <h2>Gender-Neutral Job Opportunities</h2>
+        <p class="section-subtitle">Find inclusive workplaces committed to gender equality</p>
+      </div>
+      
+      <div class="jobs-container">
+        <div class="form-container">
+          <h3>Post a Job Opportunity</h3>
+          <form id="jobForm">
+            <div class="form-group">
+              <label for="jobCompany">Company Name *</label>
+              <input type="text" id="jobCompany" name="jobCompany" placeholder="Enter company name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="jobTitle">Job Title *</label>
+              <input type="text" id="jobTitle" name="jobTitle" placeholder="Enter job title" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="jobDescription">Job Description *</label>
+              <textarea id="jobDescription" name="jobDescription" rows="3" 
+                        placeholder="Describe the role, requirements, and company culture..." required></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="jobLocation">Location *</label>
+              <input type="text" id="jobLocation" name="jobLocation" placeholder="City, State or Remote" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="salaryRange">Salary Range *</label>
+              <input type="text" id="salaryRange" name="salaryRange" placeholder="e.g., $80,000-$100,000" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="applicationLink">Application Link *</label>
+              <input type="url" id="applicationLink" name="applicationLink" 
+                     placeholder="https://company.com/careers/apply" required>
+            </div>
+            
+            <div class="form-group checkbox">
+              <input type="checkbox" id="isRemote" name="isRemote">
+              <label for="isRemote">Remote Position Available</label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-icon">📢</span>
+              Post Job
+            </button>
+          </form>
+        </div>
+        
+        <div class="data-display">
+          <div class="data-header">
+            <h3>Available Positions</h3>
+            <div class="filter-options">
+              <select id="jobFilter" class="filter-select">
+                <option value="all">All Jobs</option>
+                <option value="remote">Remote Only</option>
+                <option value="tech">Technology</option>
+                <option value="finance">Finance</option>
+                <option value="healthcare">Healthcare</option>
+              </select>
+            </div>
+          </div>
+          <div id="jobsData" class="cards-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>EqualVoice</h4>
+          <p>Advancing gender equality through technology, transparency, and community empowerment.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="LinkedIn">💼</a>
+            <a href="#" aria-label="GitHub">🐙</a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h5>Platform</h5>
+          <ul>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#reporting">Report Incident</a></li>
+            <li><a href="#analytics">Company Analytics</a></li>
+            <li><a href="#entrepreneurs">Entrepreneurs</a></li>
+            <li><a href="#jobs">Job Opportunities</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Contact Support</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h5>SDG 5</h5>
+          <p>Supporting United Nations Sustainable Development Goal 5: Achieve gender equality and empower all women and girls.</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 EqualVoice - PLP July 2025 Cohort Final Software Engineering Project</p>
+        <p>Supporting SDG 5: Gender Equality</p>
+        <p>&copy; Chege John Maxwell</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    ↑
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
