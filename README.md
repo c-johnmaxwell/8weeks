@@ -44,6 +44,8 @@ EqualVoice addresses gender inequality by providing:
   ```
 
 ## 📁 Project Structure
+
+```bash
 equalvoice/
 ├── app.py                 # Flask backend API
 ├── database.sql           # MySQL database schema & sample data
@@ -53,6 +55,7 @@ equalvoice/
 ├── .env                   # Environment variables template
 ├── .gitignore            # Git ignore rules
 └── README.md
+```
 
 ## 🔧 Features
 
